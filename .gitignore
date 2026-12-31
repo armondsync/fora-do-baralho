@@ -1,4 +1,5 @@
-﻿download/
+﻿download/*
+!download/ForaDoBaralho-Windows.zip
 servir_site.cjs
 publicar_vps.ps1
 *.log
