@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fora do Baralho: Jogo de Fuga para PC</title>
-  <meta name="description" content="Quatro Damas fugiram do baralho pela Sala antiga. Desvie de lado, deite no chão, plane de lugares altos e fuja do Coringa online com amigos no PC." />
+  <meta name="description" content="Quatro Damas fugiram do baralho pela Sala antiga e pela Casa na montanha. Desvie de lado, deite no chão, plane do alto e fuja do Coringa online com voz 3D no PC." />
   <link rel="icon" type="image/png" href="assets/img/T_Cursor_Copas_36.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -18,70 +18,358 @@
         <span>Fora do Baralho</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#lados">Damas vs Coringa</a>
+        <a href="#minijogo">Desafio</a>
         <a href="#historia">História</a>
-        <a href="#regras">Como se joga</a>
         <a href="#casas">As casas</a>
         <a href="#online">Online</a>
+        <a href="#galeria">Galeria</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" class="icon-pill" id="sfxToggle" aria-label="Ativar ou silenciar sons de cartas" title="Sons de carta ao clicar">
+          <span class="sfx-dot" id="sfxDot"></span>
+          <span id="sfxLabel">Som</span>
+        </button>
         <button type="button" class="cursor-toggle" id="cursorToggle" aria-label="Trocar ícone do cursor entre Copas e Espadas">
           <img src="assets/img/T_Cursor_Copas.png" alt="" id="cursorIcon" />
           <span id="cursorLabel">Copas</span>
         </button>
-        <a href="#baixar" class="btn btn-primary btn-compact">Baixar</a>
+        <a href="#baixar" class="btn btn-primary btn-compact">Baixar v1.4</a>
+      </div>
+    </div>
+    <!-- Trilho de rolagem com a Dama real correndo -->
+    <div class="scroll-rail" aria-hidden="true">
+      <div class="scroll-fill" id="scrollFill"></div>
+      <div class="scroll-runner" id="scrollRunner">
+        <img src="assets/img/corre_0.png" alt="" id="runnerSprite" />
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- HERO CINEMATOGRÁFICO COM LEQUE 3D INTERATIVO -->
     <section class="hero" id="inicio">
+      <div class="hero-bg-layer" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Versão 1.4 no ar · Dois mapas · Voz 3D · Online até 6</span>
+          </div>
           <h1 class="hero-title">Fora do Baralho</h1>
-          <p class="hero-lead">Quatro Damas fugiram do baralho antigo. Fuja do Coringa no seu PC.</p>
+          <p class="hero-lead">Há 300 milhões de anos alguém deixou o baralho cair perto da lareira. Desde então, quatro Damas fogem toda noite — e o Coringa não descansa até rasgar a última.</p>
           <div class="hero-ctas">
-            <a href="#baixar" class="btn btn-primary">
+            <a href="#baixar" class="btn btn-primary btn-shine">
               <img src="assets/img/T_Pip_copas.png" alt="" class="btn-icon" />
               <span>Baixar para Windows</span>
             </a>
-            <a href="#historia" class="btn btn-secondary">Ver a história</a>
+            <a href="#minijogo" class="btn btn-secondary">Testar seu olho de Coringa</a>
           </div>
-          <p class="hero-note">Edição Windows 64-bit com multiplayer online e Unreal Engine 5.9</p>
+          <div class="hero-pills">
+            <span>Unreal Engine 5.9 + Ray Tracing</span>
+            <span>Sala antiga &amp; Casa na montanha</span>
+            <span>Atualização automática</span>
+          </div>
         </div>
 
-        <div class="hero-deck" aria-label="Cenas reais do jogo">
-          <div class="stage-card card-back" data-depth="0.02">
-            <img src="assets/img/real_01.png" alt="Quatro cartas viradas de costas na mesa antiga" />
-            <div class="stage-card-caption">
-              <span>Segredo do baralho</span>
-              <img src="assets/img/T_Pip_espadas.png" alt="" class="pip-dark" />
+        <div class="hero-stage">
+          <div class="hero-deck" id="heroDeck" aria-label="Leque interativo de cenas reais do jogo — passe o mouse para girar em 3D ou clique para trocar">
+            <button type="button" class="stage-card pos-back" data-idx="0" data-depth="0.02">
+              <span class="stage-card-inner">
+                <span class="stage-face stage-front">
+                  <img src="assets/img/shot_montanha.jpg" alt="Casa na montanha acima das nuvens" />
+                  <span class="stage-card-caption">
+                    <span>Casa na montanha</span>
+                    <img src="assets/img/T_Pip_espadas.png" alt="" class="pip-dark" />
+                  </span>
+                </span>
+                <span class="stage-face stage-back">
+                  <img src="assets/img/T_Verso.png" alt="" class="stage-back-art" />
+                  <span class="stage-back-badge">Fora do Baralho · v1.4</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="stage-card pos-mid" data-idx="1" data-depth="0.03">
+              <span class="stage-card-inner">
+                <span class="stage-face stage-front">
+                  <img src="assets/img/shot_lustre.jpg" alt="Lustre caído pegando fogo na Sala antiga" />
+                  <span class="stage-card-caption">
+                    <span>Lustre em chamas e água</span>
+                    <img src="assets/img/T_Pip_ouros.png" alt="" class="pip-red" />
+                  </span>
+                </span>
+                <span class="stage-face stage-back">
+                  <img src="assets/img/T_Verso.png" alt="" class="stage-back-art" />
+                  <span class="stage-back-badge">Fora do Baralho · v1.4</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="stage-card pos-front" data-idx="2" data-depth="0.05">
+              <span class="stage-card-inner">
+                <span class="stage-face stage-front">
+                  <img src="assets/img/hero_damas.jpg" alt="As quatro Damas correndo juntas na Sala antiga" />
+                  <span class="stage-card-caption">
+                    <span>Quatro Damas à solta</span>
+                    <img src="assets/img/T_Pip_copas.png" alt="" class="pip-red" />
+                  </span>
+                </span>
+                <span class="stage-face stage-back">
+                  <img src="assets/img/T_Verso.png" alt="" class="stage-back-art" />
+                  <span class="stage-back-badge">Fora do Baralho · v1.4</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <button type="button" class="deck-hint" id="cycleDeckBtn">
+            <span>Passe o mouse para girar em 3D · Clique para trocar</span>
+            <span class="deck-arrow" aria-hidden="true">↻</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA ANIMADA DE RECURSOS -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>SALA ANTIGA</span><img src="assets/img/T_Pip_copas.png" alt="" />
+          <span>CASA NA MONTANHA</span><img src="assets/img/T_Pip_espadas.png" alt="" />
+          <span>VOZ 3D POR PROXIMIDADE</span><img src="assets/img/T_Pip_ouros.png" alt="" />
+          <span>BOSS COM AGACHAR E BOTE</span><img src="assets/img/T_Pip_paus.png" alt="" />
+          <span>POÇAS ESCORREGADIAS E LUSTRE</span><img src="assets/img/T_Pip_copas.png" alt="" />
+          <span>PLANAR DE LUGARES ALTOS</span><img src="assets/img/T_Pip_espadas.png" alt="" />
+          <span>CÓDIGO DE 4 CARTAS ONLINE</span><img src="assets/img/T_Pip_ouros.png" alt="" />
+          <span>LUMEN RAY TRACING</span><img src="assets/img/T_Pip_paus.png" alt="" />
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>SALA ANTIGA</span><img src="assets/img/T_Pip_copas.png" alt="" />
+          <span>CASA NA MONTANHA</span><img src="assets/img/T_Pip_espadas.png" alt="" />
+          <span>VOZ 3D POR PROXIMIDADE</span><img src="assets/img/T_Pip_ouros.png" alt="" />
+          <span>BOSS COM AGACHAR E BOTE</span><img src="assets/img/T_Pip_paus.png" alt="" />
+          <span>POÇAS ESCORREGADIAS E LUSTRE</span><img src="assets/img/T_Pip_copas.png" alt="" />
+          <span>PLANAR DE LUGARES ALTOS</span><img src="assets/img/T_Pip_espadas.png" alt="" />
+          <span>CÓDIGO DE 4 CARTAS ONLINE</span><img src="assets/img/T_Pip_ouros.png" alt="" />
+          <span>LUMEN RAY TRACING</span><img src="assets/img/T_Pip_paus.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ESCOLHA SEU LADO: DAMAS VS CORINGA (SIMULADOR AO VIVO) -->
+    <section class="band band-alt" id="lados">
+      <div class="wrap">
+        <div class="sec-head-split reveal">
+          <div class="sec-head">
+            <h2 class="sec-title">Escolha de qual lado do baralho você joga</h2>
+            <p class="sec-desc">Fugir virando de lado e planando no ar, ou caçar dando bote e batendo o cajado no chão.</p>
+          </div>
+          <div class="role-tabs" role="tablist" aria-label="Alternar entre Damas e Coringa">
+            <button type="button" class="role-tab active" role="tab" aria-selected="true" data-role="damas">
+              <img src="assets/img/T_Pip_copas.png" alt="" class="tab-pip-red" />
+              <span>Fugir como Dama</span>
+            </button>
+            <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="coringa">
+              <img src="assets/img/T_Pip_espadas.png" alt="" class="tab-pip-dark" />
+              <span>Caçar como Coringa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAINEL 1: DAMAS -->
+        <div class="role-panel active" id="panel-damas" role="tabpanel">
+          <div class="sim-grid reveal">
+            <!-- Simulador 3D interativo da carta -->
+            <div class="card-lab">
+              <div class="card-lab-head">
+                <span class="lab-tag">Simulador ao vivo</span>
+                <span class="lab-status" id="labVisLabel">De frente · 100% visível</span>
+              </div>
+              <div class="card-lab-stage">
+                <div class="lab-card-wrap" id="labCardWrap">
+                  <div class="lab-card-3d" id="labCard3d">
+                    <img src="assets/img/carta_copas.png" alt="Carta de Copas interativa" class="lab-face lab-front" />
+                    <img src="assets/img/T_Verso.png" alt="" class="lab-face lab-back" />
+                  </div>
+                </div>
+                <div class="lab-exposure">
+                  <div class="lab-exp-row">
+                    <span>Olho do Coringa</span>
+                    <strong id="labPct">100%</strong>
+                  </div>
+                  <div class="lab-meter">
+                    <div class="lab-meter-fill" id="labMeterFill"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-btn-row" aria-label="Posição da carta">
+                  <button type="button" class="lab-btn active" data-stance="frente">De frente</button>
+                  <button type="button" class="lab-btn" data-stance="meio">Meio virada</button>
+                  <button type="button" class="lab-btn" data-stance="lado">De lado</button>
+                  <button type="button" class="lab-btn" data-stance="deitada">Deitada</button>
+                </div>
+                <div class="lab-btn-row lab-damage-row" aria-label="Estado do papel">
+                  <button type="button" class="lab-chip active" data-dmg="inteira">Inteira</button>
+                  <button type="button" class="lab-chip" data-dmg="amassada">Amassada</button>
+                  <button type="button" class="lab-chip" data-dmg="rasgada">Rasgada</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Habilidades das Damas -->
+            <div class="skills-grid">
+              <article class="skill-card tilt-card">
+                <div class="skill-top">
+                  <span class="keycap">Espaço</span>
+                  <img src="assets/img/T_Pip_copas.png" alt="" class="skill-pip pip-red" />
+                </div>
+                <h3>Pular &amp; Planar</h3>
+                <p>Salte de móveis altos e segure Espaço para abrir o papel no vento e voar pela sala por alguns segundos.</p>
+              </article>
+              <article class="skill-card tilt-card">
+                <div class="skill-top">
+                  <span class="keycap">Ctrl / C</span>
+                  <img src="assets/img/T_Pip_ouros.png" alt="" class="skill-pip pip-red" />
+                </div>
+                <h3>Deitar e Deslizar</h3>
+                <p>Caia reta no chão para se passar por uma carta comum do baralho — ou deslize por vãos de 13 cm embaixo do sofá.</p>
+              </article>
+              <article class="skill-card tilt-card">
+                <div class="skill-top">
+                  <span class="keycap">Botão Direito</span>
+                  <img src="assets/img/T_Pip_paus.png" alt="" class="skill-pip pip-amber" />
+                </div>
+                <h3>Ficar de Lado</h3>
+                <p>Vire a espessura da folha para o caçador e quase desapareça nos corredores e na penumbra.</p>
+              </article>
+              <article class="skill-card tilt-card">
+                <div class="skill-top">
+                  <span class="keycap">F · G · E</span>
+                  <img src="assets/img/T_Pip_espadas.png" alt="" class="skill-pip pip-amber" />
+                </div>
+                <h3>Empilhar, Isca e Água</h3>
+                <p>Suba nos ombros de uma amiga para pegar a ficha do alto, arremesse iscas e jogue água para apagar fogo ou derrubar o Coringa.</p>
+              </article>
             </div>
           </div>
-          <div class="stage-card card-mid" data-depth="0.03">
-            <img src="assets/img/real_04.png" alt="Carta de lado e carta deitada no chão" />
-            <div class="stage-card-caption">
-              <span>De lado quase some</span>
-              <img src="assets/img/T_Pip_ouros.png" alt="" class="pip-red" />
+        </div>
+
+        <!-- PAINEL 2: CORINGA (BOSS v1.4) -->
+        <div class="role-panel" id="panel-coringa" role="tabpanel">
+          <div class="boss-grid reveal">
+            <div class="boss-stage" id="bossStage">
+              <div class="boss-pulse-ring" id="bossPulseRing"></div>
+              <div class="boss-stage-inner">
+                <span class="lab-tag">Caçador atualizado na v1.4</span>
+                <h3 id="bossSkillTitle">Clique em um ataque para testar o efeito</h3>
+                <p id="bossSkillDesc">Agora o Coringa agacha para caçar debaixo dos móveis, dá bote para frente no agarrão e derruba cartas escondidas com a onda de choque do cajado.</p>
+                <div class="boss-stat-bar">
+                  <div><strong>Recarga</strong><span id="bossCd">1,0 s</span></div>
+                  <div><strong>Alcance</strong><span id="bossRange">125 cm + bote</span></div>
+                  <div><strong>Efeito</strong><span id="bossEffect">Captura imediata</span></div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="stage-card card-front" data-depth="0.05">
-            <img src="assets/img/real_05.png" alt="As quatro Damas correndo juntas na Sala antiga" />
-            <div class="stage-card-caption">
-              <span>Quatro Damas à solta</span>
-              <img src="assets/img/T_Pip_copas.png" alt="" class="pip-red" />
+
+            <div class="skills-grid">
+              <button type="button" class="skill-card boss-btn active" data-boss="agarra">
+                <div class="skill-top">
+                  <span class="keycap">Clique Esq</span>
+                  <span class="cd-pill">1,0 s</span>
+                </div>
+                <h3>Agarrar com Bote</h3>
+                <p>Avança para frente em bote com janela ativa de captura e alcance extra nos pés para pegar quem está no chão.</p>
+              </button>
+              <button type="button" class="skill-card boss-btn" data-boss="cajado">
+                <div class="skill-top">
+                  <span class="keycap">Botão Dir</span>
+                  <span class="cd-pill">9,5 s</span>
+                </div>
+                <h3>Onda do Cajado</h3>
+                <p>Revela fugitivas a até 600 cm, estoura vasos/copos e derruba com onda de choque quem estiver escondida por perto.</p>
+              </button>
+              <button type="button" class="skill-card boss-btn" data-boss="agachar">
+                <div class="skill-top">
+                  <span class="keycap">Ctrl / C</span>
+                  <span class="cd-pill">Livre</span>
+                </div>
+                <h3>Agachar e Espreitar</h3>
+                <p>Abaixa câmera e postura para olhar por baixo de mesas e sofás com alcance bônus para agarrar cartas deitadas.</p>
+              </button>
+              <button type="button" class="skill-card boss-btn" data-boss="conferir">
+                <div class="skill-top">
+                  <span class="keycap">Tecla E</span>
+                  <span class="cd-pill">1,4 s</span>
+                </div>
+                <h3>Conferir Carta do Chão</h3>
+                <p>Abaixa rápido e rasga a suspeita no piso — mas cuidado: se for carta comum, você perde tempo enquanto as Damas fogem!</p>
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Historia narrada com Beethoven -->
+    <!-- MINIJOGO INTERATIVO: ACHE A DAMA ESCONDIDA! -->
+    <section class="band" id="minijogo">
+      <div class="wrap">
+        <div class="monte-shell reveal">
+          <div class="monte-head">
+            <div>
+              <span class="lab-tag">Minijogo ao vivo</span>
+              <h2 class="sec-title">Ache a Dama de Copas!</h2>
+              <p class="sec-desc">No jogo, as cartas se misturam no chão com o baralho solto. Veja se você tem olho de Coringa para não rasgar a carta errada.</p>
+            </div>
+            <div class="monte-score">
+              <div class="score-pill"><span>Sequência</span><strong id="monteStreak">0</strong></div>
+              <div class="score-pill"><span>Recorde</span><strong id="monteBest">0</strong></div>
+            </div>
+          </div>
+
+          <div class="monte-board" id="monteBoard" aria-label="Mesa do minijogo de 4 cartas">
+            <button type="button" class="monte-card" data-slot="0" data-suit="copas" aria-label="Carta 1">
+              <span class="monte-inner">
+                <span class="monte-face monte-front"><img src="assets/img/carta_copas.png" alt="Dama de Copas" /></span>
+                <span class="monte-face monte-back"><img src="assets/img/T_Verso.png" alt="Verso da carta" /></span>
+              </span>
+            </button>
+            <button type="button" class="monte-card" data-slot="1" data-suit="ouros" aria-label="Carta 2">
+              <span class="monte-inner">
+                <span class="monte-face monte-front"><img src="assets/img/carta_ouros.png" alt="Dama de Ouros" /></span>
+                <span class="monte-face monte-back"><img src="assets/img/T_Verso.png" alt="Verso da carta" /></span>
+              </span>
+            </button>
+            <button type="button" class="monte-card" data-slot="2" data-suit="paus" aria-label="Carta 3">
+              <span class="monte-inner">
+                <span class="monte-face monte-front"><img src="assets/img/carta_paus.png" alt="Dama de Paus" /></span>
+                <span class="monte-face monte-back"><img src="assets/img/T_Verso.png" alt="Verso da carta" /></span>
+              </span>
+            </button>
+            <button type="button" class="monte-card" data-slot="3" data-suit="espadas" aria-label="Carta 4">
+              <span class="monte-inner">
+                <span class="monte-face monte-front"><img src="assets/img/carta_espadas.png" alt="Dama de Espadas" /></span>
+                <span class="monte-face monte-back"><img src="assets/img/T_Verso.png" alt="Verso da carta" /></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="monte-footer">
+            <p class="monte-msg" id="monteMsg">Clique em Embaralhar e acompanhe a carta de Copas com os olhos!</p>
+            <div class="monte-controls">
+              <button type="button" class="btn btn-primary" id="monteStartBtn">Embaralhar cartas!</button>
+              <button type="button" class="btn btn-secondary btn-compact" id="monteSpeedBtn">Velocidade: Normal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRIA NARRADA COM BEETHOVEN E EQUALIZADOR -->
     <section class="band band-alt" id="historia">
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 class="sec-title">Uma lenda contada à luz da lareira</h2>
-          <p class="sec-desc">História narrada com Sonata ao Luar ao fundo e cenas reais do jogo.</p>
+          <p class="sec-desc">História narrada em português com Sonata ao Luar de Beethoven ao fundo e cenas reais do jogo.</p>
         </div>
 
         <div class="cinema-shell reveal">
@@ -92,6 +380,10 @@
             <img src="assets/img/real_04.png" alt="Carta de lado e deitada no chão" class="cinema-slide" />
             <img src="assets/img/real_05.png" alt="Corrida final das quatro cartas" class="cinema-slide" />
             <div class="cinema-scrim"></div>
+            <div class="cinema-arrows">
+              <button type="button" class="cine-nav" id="cinePrev" aria-label="Cena anterior">‹</button>
+              <button type="button" class="cine-nav" id="cineNext" aria-label="Próxima cena">›</button>
+            </div>
             <div class="cinema-caption">
               <h3 id="sceneTitle">As quatro cartas de costas</h3>
               <p id="sceneText">De costas, as quatro cartas parecem iguais. Guarde bem os naipes, pois a partida está prestes a começar.</p>
@@ -125,18 +417,21 @@
             <div class="audio-controls">
               <button type="button" class="btn btn-primary btn-compact" id="cinemaPlayBtn">Ouvir história</button>
               <button type="button" class="btn btn-secondary btn-compact" id="cinemaMuteBtn">Mutar som</button>
+              <div class="eq-bars" id="eqBars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Como se joga em 4 cartas -->
+    <!-- AS REGRAS EM QUATRO CARTAS -->
     <section class="band" id="regras">
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 class="sec-title">As regras em quatro cartas</h2>
-          <p class="sec-desc">Fácil de entender na primeira mão, tenso até a porta abrir com quatro fichas viradas.</p>
+          <p class="sec-desc">Fácil de entender na primeira mão, tenso até a última ficha no alto da coluna virar e abrir a saída.</p>
         </div>
         <div class="rules-grid reveal">
           <article class="rule-card tilt-card">
@@ -146,125 +441,234 @@
             <img src="assets/img/T_Como2.png" alt="Regra 2: De lado quase some" />
           </article>
           <article class="rule-card tilt-card">
-            <img src="assets/img/T_Como3.png" alt="Regra 3: Dois coringas caçam" />
+            <img src="assets/img/T_Como3.png" alt="Regra 3: O Coringa caça" />
           </article>
           <article class="rule-card tilt-card">
-            <img src="assets/img/T_Como4.png" alt="Regra 4: Errou, perde vida" />
+            <img src="assets/img/T_Como4.png" alt="Regra 4: Errou, perde tempo" />
           </article>
         </div>
       </div>
     </section>
 
-    <!-- As duas casas -->
+    <!-- AS DUAS CASAS -->
     <section class="band band-alt" id="casas">
       <div class="wrap">
         <div class="sec-head reveal">
-          <h2 class="sec-title">Duas casas para esconder e fugir</h2>
-          <p class="sec-desc">Cada cômodo muda o som dos passos, os reflexos no piso e onde a carta consegue sumir.</p>
+          <h2 class="sec-title">Duas casas liberadas no solo e no online</h2>
+          <p class="sec-desc">Escolha a casa antes de criar a mesa — e ao vencer uma mão, o jogo já convida para a próxima casa.</p>
         </div>
         <div class="houses-grid reveal">
-          <article class="house-card">
-            <img src="assets/img/T_Mapa_Sala_On.png" alt="Casa Sala antiga" />
+          <article class="house-card tilt-card">
+            <div class="house-media">
+              <img src="assets/img/T_Mapa_Sala_On.png" alt="Casa Sala antiga" />
+              <span class="house-badge">Mapa 01</span>
+            </div>
             <div class="house-body">
               <h3>Sala antiga</h3>
-              <p>Lareira acesa, estante até o teto e sofá com vão de 13 cm para deslizar deitada. O tapete abafa o passo; a madeira range e reflete.</p>
+              <p>Lareira acesa, estante até o teto, lustre que cai em chamas e sofá com vão de 13 cm para deslizar deitada.</p>
+              <div class="feature-tags">
+                <span>Lustre em chamas</span>
+                <span>Poças de água</span>
+                <span>Vão de 13 cm</span>
+                <span>Teto que desaba</span>
+              </div>
             </div>
           </article>
-          <article class="house-card">
-            <img src="assets/img/T_Mapa_Mont_On.png" alt="Casa na montanha" />
+          <article class="house-card tilt-card">
+            <div class="house-media">
+              <img src="assets/img/shot_montanha.jpg" alt="Casa na montanha com vista panorâmica" />
+              <span class="house-badge badge-gold">Mapa 02 · Novo</span>
+            </div>
             <div class="house-body">
               <h3>Casa na montanha</h3>
-              <p>Vidro, espelho e pedra polida acima da neblina. O passo ecoa mais alto e o reflexo entrega quem esquece de virar de lado.</p>
+              <p>Vidro panorâmico acima das nuvens, pedra polida e três ambientes ligados com saída pelo mirante e trilha própria.</p>
+              <div class="feature-tags">
+                <span>Vista das nuvens</span>
+                <span>Trilha exclusiva</span>
+                <span>Copos escorregadios</span>
+                <span>Fuga pelo mirante</span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Codigo de 4 cartas online -->
+    <!-- ONLINE: CÓDIGO DE 4 CARTAS + LOBBY REAL + VOZ 3D -->
     <section class="band" id="online">
-      <div class="wrap table-code-band reveal">
-        <div>
-          <h2 class="sec-title">Chame a mesa com quatro cartas</h2>
-          <p class="sec-desc">Nada de senha comprida. Quem cria a mesa recebe um código de 4 cartas na hora para os amigos sentarem pelo modo online.</p>
-          <div class="code-actions">
-            <button type="button" class="btn btn-primary" id="shuffleBtn">Embaralhar código</button>
-            <button type="button" class="btn btn-secondary" id="copyCodeBtn">Copiar código</button>
-            <span class="code-readout" id="codeReadout">AC-7O-KP-3E</span>
+      <div class="wrap">
+        <div class="table-code-band reveal">
+          <div>
+            <span class="lab-tag">Multiplayer + Voz 3D</span>
+            <h2 class="sec-title">Chame a mesa com quatro cartas</h2>
+            <p class="sec-desc">Sem conta complicada nem senha enorme. Quem cria a mesa escolhe o mapa, recebe 4 cartas + QR Code e conversa por voz 3D por proximidade (Opus 32 kbps) com até 6 pessoas.</p>
+            <div class="code-actions">
+              <button type="button" class="btn btn-primary" id="shuffleBtn">Embaralhar código</button>
+              <button type="button" class="btn btn-secondary" id="copyCodeBtn">Copiar código</button>
+              <span class="code-readout" id="codeReadout">AC-7O-KP-3E</span>
+            </div>
+            <div class="online-mini-card">
+              <img src="assets/img/shot_mesa_online.jpg" alt="Lobby online real com vagas, bandeiras e QR Code" />
+              <div>
+                <strong>Lobby ao vivo com QR Code</strong>
+                <p>Controle individual de volume por amigo, bots inteligentes completam vagas vazias e o dono troca de mapa com um clique.</p>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="mini-deck" id="miniDeck" aria-label="Exemplo interativo de código da sala">
-          <div class="code-card is-red">
-            <span class="code-card-val">A</span>
-            <img src="assets/img/T_Pip_copas.png" alt="" class="code-card-pip" />
-            <span class="code-card-foot">Copas</span>
-          </div>
-          <div class="code-card is-red">
-            <span class="code-card-val">7</span>
-            <img src="assets/img/T_Pip_ouros.png" alt="" class="code-card-pip" />
-            <span class="code-card-foot">Ouros</span>
-          </div>
-          <div class="code-card">
-            <span class="code-card-val">K</span>
-            <img src="assets/img/T_Pip_paus.png" alt="" class="code-card-pip" />
-            <span class="code-card-foot">Paus</span>
-          </div>
-          <div class="code-card">
-            <span class="code-card-val">3</span>
-            <img src="assets/img/T_Pip_espadas.png" alt="" class="code-card-pip" />
-            <span class="code-card-foot">Espadas</span>
+
+          <div class="mini-deck" id="miniDeck" aria-label="Exemplo interativo de código da sala">
+            <div class="code-card is-red">
+              <div class="code-card-inner">
+                <div class="code-face code-front">
+                  <span class="code-card-val">A</span>
+                  <img src="assets/img/T_Pip_copas.png" alt="" class="code-card-pip" />
+                  <span class="code-card-foot">Copas</span>
+                </div>
+                <div class="code-face code-back">
+                  <img src="assets/img/T_Verso.png" alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="code-card is-red">
+              <div class="code-card-inner">
+                <div class="code-face code-front">
+                  <span class="code-card-val">7</span>
+                  <img src="assets/img/T_Pip_ouros.png" alt="" class="code-card-pip" />
+                  <span class="code-card-foot">Ouros</span>
+                </div>
+                <div class="code-face code-back">
+                  <img src="assets/img/T_Verso.png" alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="code-card">
+              <div class="code-card-inner">
+                <div class="code-face code-front">
+                  <span class="code-card-val">K</span>
+                  <img src="assets/img/T_Pip_paus.png" alt="" class="code-card-pip" />
+                  <span class="code-card-foot">Paus</span>
+                </div>
+                <div class="code-face code-back">
+                  <img src="assets/img/T_Verso.png" alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="code-card">
+              <div class="code-card-inner">
+                <div class="code-face code-front">
+                  <span class="code-card-val">3</span>
+                  <img src="assets/img/T_Pip_espadas.png" alt="" class="code-card-pip" />
+                  <span class="code-card-foot">Espadas</span>
+                </div>
+                <div class="code-face code-back">
+                  <img src="assets/img/T_Verso.png" alt="" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Galeria real -->
-    <section class="band band-alt">
+    <!-- GALERIA REAL COM FILTROS E LIGHTBOX -->
+    <section class="band band-alt" id="galeria">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <h2 class="sec-title">Capturas diretas do Unreal 5.9</h2>
-          <p class="sec-desc">Iluminação Lumen com ray tracing, primeira pessoa com as luvas à vista e planar de lugares altos.</p>
+        <div class="sec-head-split reveal">
+          <div class="sec-head">
+            <h2 class="sec-title">Capturas diretas do Unreal 5.9</h2>
+            <p class="sec-desc">Clique em qualquer imagem para ampliar em tela cheia.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filtrar galeria">
+            <button type="button" class="filter-btn active" data-filter="all">Todas (6)</button>
+            <button type="button" class="filter-btn" data-filter="acao">Ação &amp; Fuga</button>
+            <button type="button" class="filter-btn" data-filter="armadilhas">Armadilhas</button>
+            <button type="button" class="filter-btn" data-filter="mapas">Mapas &amp; Lobby</button>
+          </div>
         </div>
-        <div class="shots-grid reveal">
-          <figure class="shot-figure">
-            <img src="assets/img/shot_menu.png" alt="Menu 3D com as três Damas firmes no piso" />
-            <figcaption>Lobby 3D ao vivo com iluminação de três pontos e sombras de contato.</figcaption>
+
+        <div class="shots-grid reveal" id="shotsGrid">
+          <figure class="shot-figure" data-cat="mapas" data-idx="0">
+            <button type="button" class="shot-trigger" aria-label="Ampliar: Lobby 3D ao vivo">
+              <img src="assets/img/shot_menu.png" alt="Menu 3D com as três Damas firmes no piso" loading="lazy" />
+              <span class="shot-zoom" aria-hidden="true">Ampliar</span>
+            </button>
+            <figcaption>Lobby 3D ao vivo com iluminação Lumen e sombras de contato.</figcaption>
           </figure>
-          <figure class="shot-figure">
-            <img src="assets/img/shot_fuga.png" alt="Perseguição em primeira pessoa perto da porta aberta" />
+          <figure class="shot-figure" data-cat="acao" data-idx="1">
+            <button type="button" class="shot-trigger" aria-label="Ampliar: Primeira pessoa perto da saída">
+              <img src="assets/img/shot_fuga.png" alt="Perseguição em primeira pessoa perto da porta aberta" loading="lazy" />
+              <span class="shot-zoom" aria-hidden="true">Ampliar</span>
+            </button>
             <figcaption>Primeira pessoa (tecla V) com o Coringa rondando a saída aberta.</figcaption>
           </figure>
-          <figure class="shot-figure">
-            <img src="assets/img/shot_voo.png" alt="Carta planando no alto sobre a sala antiga" />
+          <figure class="shot-figure" data-cat="acao" data-idx="2">
+            <button type="button" class="shot-trigger" aria-label="Ampliar: Carta planando no ar">
+              <img src="assets/img/shot_voo.png" alt="Carta planando no alto sobre a sala antiga" loading="lazy" />
+              <span class="shot-zoom" aria-hidden="true">Ampliar</span>
+            </button>
             <figcaption>Planar e voar por alguns segundos ao pular de pontos altos.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-cat="armadilhas" data-idx="3">
+            <button type="button" class="shot-trigger" aria-label="Ampliar: Lustre pegando fogo na mesa">
+              <img src="assets/img/shot_lustre.jpg" alt="Lustre caído pegando fogo na mesa da Sala antiga" loading="lazy" />
+              <span class="shot-zoom" aria-hidden="true">Ampliar</span>
+            </button>
+            <figcaption>O lustre despenca e espalha fogo — só a água dos copos salva a amiga.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-cat="armadilhas" data-idx="4">
+            <button type="button" class="shot-trigger" aria-label="Ampliar: Poça de água escorregadia">
+              <img src="assets/img/shot_agua.jpg" alt="Poça de água derramada no tapete" loading="lazy" />
+              <span class="shot-zoom" aria-hidden="true">Ampliar</span>
+            </button>
+            <figcaption>Água derramada derruba cartas correndo e faz até o Coringa escorregar.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-cat="acao" data-idx="5">
+            <button type="button" class="shot-trigger" aria-label="Ampliar: Disfarce deitada no chão">
+              <img src="assets/img/shot_deitada.jpg" alt="Carta deitada no tapete disfarçada como carta comum" loading="lazy" />
+              <span class="shot-zoom" aria-hidden="true">Ampliar</span>
+            </button>
+            <figcaption>Deitada no chão (Ctrl / C): parada no tapete, parece apenas uma carta comum.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Download -->
+    <!-- NOVIDADES v1.4 + DOWNLOAD -->
     <section class="band" id="baixar">
       <div class="wrap">
+        <div class="changelog-strip reveal">
+          <div class="changelog-title">
+            <span class="lab-tag">Atualização mais recente</span>
+            <h3>Novidades da Versão 1.4</h3>
+          </div>
+          <div class="changelog-grid">
+            <div class="chg-item"><strong>Boss turbinado</strong><span>Agachar com Ctrl/C, bote para frente no agarrão e onda de choque no cajado.</span></div>
+            <div class="chg-item"><strong>Água escorregadia</strong><span>Poças mais responsivas nos 2 mapas — escorrega cartas e tropeça o Coringa.</span></div>
+            <div class="chg-item"><strong>Voz 3D limpa</strong><span>Opus 32 kbps em quadros de 20 ms com anti-jitter e reconexão automática.</span></div>
+            <div class="chg-item"><strong>2 Mapas no Online</strong><span>Escolha Sala antiga ou Casa na montanha ao criar e troque após vencer.</span></div>
+          </div>
+        </div>
+
         <div class="download-panel reveal">
           <div>
             <h2 class="sec-title">Pronto para sair do baralho?</h2>
-            <p class="sec-desc">Baixe a versão para PC Windows, chame até seis pessoas para a mesma mesa e tente não rasgar no meio.</p>
+            <p class="sec-desc">Baixe o abridor leve para PC Windows, chame até seis pessoas para a mesma mesa e mantenha o jogo sempre na última versão automaticamente.</p>
             <div class="download-specs">
               <div class="spec-item">
-                <strong>Plataforma</strong>
-                <span>Windows 10 e 11 (64-bit)</span>
+                <strong>Versão atual</strong>
+                <span>1.4 (atualização automática)</span>
               </div>
               <div class="spec-item">
                 <strong>Tamanho</strong>
-                <span>0,4 MB agora, e o abridor baixa mais 426 MB</span>
+                <span>0,3 MB agora · abridor baixa o jogo</span>
               </div>
               <div class="spec-item">
                 <strong>Gráficos</strong>
-                <span>DirectX 12 e Lumen Ray Tracing</span>
+                <span>Windows 10/11 64-bit · DirectX 12</span>
               </div>
               <div class="spec-item">
                 <strong>Multiplayer</strong>
-                <span>Online por código de 4 cartas</span>
+                <span>Online por 4 cartas + Voz 3D</span>
               </div>
             </div>
           </div>
@@ -272,8 +676,8 @@
           <div class="download-box">
             <img src="assets/img/T_Logo.png" alt="Logo Fora do Baralho" class="dl-logo" />
             <h3>Versão PC Windows</h3>
-            <p>O abridor baixa o jogo e mantém tudo atualizado sozinho.</p>
-            <a class="btn btn-dl" id="downloadBtn" href="download/ForaDoBaralho-Windows.zip" download>Baixar Fora do Baralho</a>
+            <p>Baixa o jogo completo da nuvem e aplica novidades sozinho ao abrir.</p>
+            <a class="btn btn-dl btn-shine" id="downloadBtn" href="download/ForaDoBaralho-Windows.zip" download>Baixar Fora do Baralho</a>
             <p class="dl-status" id="dlStatus"></p>
           </div>
         </div>
@@ -286,8 +690,10 @@
       <div class="footer-wordmark">Fora do Baralho</div>
       <div class="footer-links">
         <a href="#inicio">Início</a>
+        <a href="#lados">Damas vs Coringa</a>
+        <a href="#minijogo">Desafio</a>
         <a href="#historia">História</a>
-        <a href="#regras">Como se joga</a>
+        <a href="#casas">As casas</a>
         <a href="#online">Online</a>
         <a href="#baixar">Baixar</a>
       </div>
@@ -295,14 +701,25 @@
     </div>
   </footer>
 
+  <!-- Lightbox da Galeria -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Fechar imagem">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Imagem anterior">‹</button>
+    <figure class="lb-figure">
+      <img src="" alt="" id="lbImg" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Próxima imagem">›</button>
+  </div>
+
   <!-- Modal de download -->
   <div class="modal-backdrop" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
     <div class="modal-card">
       <h3 id="dlModalTitle">O download começou</h3>
       <ol class="dl-steps">
         <li>Clique com o botão direito em <strong>ForaDoBaralho-Windows.zip</strong> e escolha Extrair tudo.</li>
-        <li>Abra <strong>Jogar Fora do Baralho</strong>. Na primeira vez ele baixa o jogo, 426 MB.</li>
-        <li>O Windows pode avisar que não conhece o programa, porque ele ainda não tem certificado. Só continue se baixou daqui: Mais informações, Executar assim mesmo.</li>
+        <li>Abra <strong>Jogar Fora do Baralho</strong>. Na primeira vez ele baixa o jogo completo (444 MB) e nas próximas atualiza só a diferença.</li>
+        <li>O Windows pode avisar que não conhece o programa porque ainda não tem certificado pago. Clique em <strong>Mais informações</strong> e depois <strong>Executar assim mesmo</strong>.</li>
       </ol>
       <div class="modal-actions">
         <a class="btn btn-secondary btn-compact" href="download/ForaDoBaralho-Windows.zip" download>Baixar de novo</a>
